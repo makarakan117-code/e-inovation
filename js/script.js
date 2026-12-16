@@ -26,12 +26,11 @@ const CONFIG = {
 
   // ----- Location -----
   venueTitle: "គេហដ្ឋានខាងស្រី",
-  address: ["ភូមិ........ ឃុំ........", "ស្រុក........ ខេត្ត........"],
-  addressEn: "AT THE BRIDE'S HOME, VILLAGE ........, COMMUNE ........, DISTRICT ........, PROVINCE ........ THANK YOU!",
-  googleMapsUrl: "https://maps.google.com/?q=Phnom+Penh",
-  mapImage: "assets/images/location-map.svg",
+  address: ["ភូមិ រលួស ឃុំ​ តាំងយ៉ាប", "ស្រុក​ ព្រៃកប្បាស ខេត្ត តាកែវ"],
+  addressEn: "AT THE BRIDE'S HOME, ROLOUS VILLAGE , TANG YAB COMMUNE , PREY KABBAS DISTRICT , TAKEO PROVINCE THANK YOU!",
+  googleMapsUrl: "https://maps.app.goo.gl/mSorEGxtLiwaDfDa6",
   mapQrImage: "assets/images/map-qr.png",
-  phones: ["093 000 000", "093 111 111"],
+  phones: ["015 761 291", "070 807 911"],
 
   // ----- Schedule (icons: baly, monk, dinner, guests, tray, trays, rings, scissors, arch, incense, couple, toast) -----
   schedule: [
@@ -57,12 +56,13 @@ const CONFIG = {
   // ----- Images (replace the files or change the paths) -----
   coupleImage: "assets/images/couple.jpg",
   qrImage: "assets/images/qr-code.png",
-  qrAccountName: "ឈ្មោះគណនី ABA / Bakong",
+  qrAccountName: "ឈ្មោះគណនី KAN KIMNEA",
   gallery: [
     "assets/images/gallery/photo-1.jpg", "assets/images/gallery/photo-2.jpg",
     "assets/images/gallery/photo-3.jpg", "assets/images/gallery/photo-4.jpg",
     "assets/images/gallery/photo-5.jpg", "assets/images/gallery/photo-6.jpg",
-    "assets/images/gallery/photo-7.jpg", "assets/images/gallery/photo-8.jpg"
+    "assets/images/gallery/photo-7.jpg", "assets/images/gallery/photo-8.jpg",
+    "assets/images/gallery/photo-7.jpg", "assets/images/gallery/photo-9.jpg",
   ],
 
   // ----- Music -----
@@ -167,7 +167,6 @@ function populate() {
 
   $("#venueTitle").textContent = CONFIG.venueTitle;
   $("#venueAddress").innerHTML = CONFIG.address.join("<br>");
-  $("#mapImg").src = CONFIG.mapImage;
   $("#mapQr").src = CONFIG.mapQrImage;
   $("#mapBtn").href = CONFIG.googleMapsUrl;
   $("#phoneText").innerHTML = CONFIG.phones.map(p => "<div>" + p + "</div>").join("");
@@ -370,33 +369,9 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------------------------------------------------------
-   Wishes (saved in this browser only — localStorage)
-   --------------------------------------------------------- */
-const WISH_KEY = "khmer-wedding-wishes";
-function loadWishes() { try { return JSON.parse(localStorage.getItem(WISH_KEY)) || []; } catch (e) { return []; } }
-function saveWishes(list) { try { localStorage.setItem(WISH_KEY, JSON.stringify(list.slice(0, 50))); } catch (e) { /* storage blocked */ } }
-let wishes = loadWishes();
-function renderWishes() {
-  const box = $("#wishList"); box.innerHTML = "";
-  if (!wishes.length) { const p = document.createElement("p"); p.className = "wish-empty"; p.textContent = "សូមជាអ្នកដំបូងដែលផ្ញើពាក្យជូនពរ ✨"; box.appendChild(p); return; }
-  wishes.forEach(w => {
-    const d = document.createElement("div"); d.className = "wish";
-    const b = document.createElement("b"); b.textContent = w.name;
-    const s = document.createElement("span"); s.textContent = w.msg;
-    d.append(b, s); box.appendChild(d);
-  });
-}
-$("#wishForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const name = $("#wishName").value.trim(), msg = $("#wishMsg").value.trim();
-  if (!name || !msg) return;
-  wishes.unshift({ name, msg }); saveWishes(wishes); renderWishes(); e.target.reset();
-});
-
-/* ---------------------------------------------------------
    Init
    --------------------------------------------------------- */
-populate(); buildGallery(); renderWishes(); startCountdown();
+populate(); buildGallery(); startCountdown();
 makePetals($("#openingPetals"), 18);
 makePetals($("#fx"), 12);
 makeButterflies($("#fx"), 6);
