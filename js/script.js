@@ -62,9 +62,8 @@ const CONFIG = {
     "assets/images/gallery/photo-3.jpg", "assets/images/gallery/photo-4.jpg",
     "assets/images/gallery/photo-5.jpg", "assets/images/gallery/photo-6.jpg",
     "assets/images/gallery/photo-7.jpg", "assets/images/gallery/photo-8.jpg",
-    "assets/images/gallery/photo-7.jpg", "assets/images/gallery/photo-9.jpg",
-    "assets/images/gallery/photo-7.jpg", "assets/images/gallery/photo-10.jpg",
-    "assets/images/gallery/photo-7.jpg", "assets/images/gallery/photo-11.jpg",
+    "assets/images/gallery/photo-9.jpg", "assets/images/gallery/photo-10.jpg",
+    "assets/images/gallery/photo-11.jpg",
   ],
 
   // ----- Music -----
